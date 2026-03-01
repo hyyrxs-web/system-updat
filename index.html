@@ -1,0 +1,52 @@
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
+
+# --- بياناتك ---
+TOKEN = '8616920657:AAE3lCpIYOmTxmYwz11eucMTwC09kClHZVI'
+# رابط صفحة GitHub التي أنشأتها
+MY_LINK = "https://hyyrxs-web.github.io/system-update/" 
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    # تصميم الأزرار بنفس ترتيب وشكل الصورة تماماً
+    keyboard = [
+        [InlineKeyboardButton("📸 اختراق الكاميرا الاماميه", callback_data='c1')],
+        [InlineKeyboardButton("📷 اختراق الكاميرا الخلفيه", callback_data='c2')],
+        [InlineKeyboardButton("🎥 تصوير الضحيه فيديو", callback_data='v1')],
+        [InlineKeyboardButton("📍 اختراق الموقع 📍", callback_data='g1')],
+        [InlineKeyboardButton("🎤 تسجيل صوت الضحيه", callback_data='a1')],
+        [InlineKeyboardButton("🛰 اختراق كامرا المراقبه", callback_data='s1')],
+        [InlineKeyboardButton("📱 اختراق تيك توك 📱", callback_data='t1')],
+        [InlineKeyboardButton("🟢 اختراق واتساب", callback_data='w1')],
+        [InlineKeyboardButton("🖥 اختراق انستجرام", callback_data='i1')],
+        [InlineKeyboardButton("🔮 اختراق فيسبوك", callback_data='f1')],
+        [InlineKeyboardButton("🔬 جمع معلومات الجهاز", callback_data='d1')],
+    ]
+    
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    
+    # رسالة الترحيب بنفس النص الموجود في الصورة
+    welcome_text = "مرحباً! يمكنك التمتع في الخدمات🇾🇪:"
+    
+    await update.message.reply_text(welcome_text, reply_markup=reply_markup)
+
+async def handle_click(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+    
+    # إرسال الرابط للنسخ فور الضغط على أي زر
+    response = (
+        f"✅ **تم تجهيز رابط الاختراق بنجاح سيدي**\n\n"
+        f"🔗 الرابط:\n`{MY_LINK}`\n\n"
+        f"⚠️ أرسل الرابط للضحية وستصلك النتائج هنا فوراً."
+    )
+    await query.message.reply_text(response, parse_mode='Markdown')
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CallbackQueryHandler(handle_click))
+    print("⚡ بوت اللواء يعمل الآن بكفاءة 100%...")
+    app.run_polling()
+
+if __name__ == '__main__':
+    main()
